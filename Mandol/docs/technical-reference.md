@@ -735,7 +735,7 @@ foreach ($f in 'test_planner','test_operators','test_query_layer','test_index_la
 `execution-result-observability.md`（`ExecutionResult` 字段表、六个"结果不足"诊断问题
 与可观察性的边界）、`data-access-layer.md`（`SemanticMemoryContext` 与索引：
 信息隐藏 / 依赖倒置）、`planning-layer.md`（`Planner`/`Plan`/`SetPhaseNode`：
-对象建模 / 成本分析 / 预估 / 计划解释、关注点分离）、以及仓库根的 `README_new.md`。
+对象建模 / 成本分析 / 预估 / 计划解释、关注点分离）、以及仓库根的 `README.md`。
 历史专项报告（`e1a/e1b/e2/p4/qa0/q1*/q2/routing-thresholds-ablation/four-experiment-*` 共 12 份）
 已按审阅要求删除、内容并入 `final-report.md`，原文仍可取回：`git show 327a7e5:docs/<name>.md`。
 

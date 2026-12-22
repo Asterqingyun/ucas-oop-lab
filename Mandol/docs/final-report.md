@@ -309,7 +309,7 @@ E1 复跑对账 70/70（`p001/q4/e1_rerun_compare.log`）；reuse 审计
 | `docs/planning-layer.md` | `p001/planning-layer.md` | 规划层：对象建模 / 成本 / 预估 / 解释 |
 | `docs/data-access-layer.md` | `p001/data-access-layer.md` | 数据访问层：信息隐藏 / 依赖倒置 |
 | `docs/execution-result-observability.md` | `p001/execution-result-observability.md` | `ExecutionResult` 字段表与可观察性边界 |
-| `README_new.md`（仓库根） | — | 新增模块的说明：做了什么 / 怎么用 / 怎么评测 |
+| `README.md`（仓库根） | — | 新增模块的说明：做了什么 / 怎么用 / 怎么评测 |
 
 > **历史专项报告已按审阅要求删除**（`four-experiment-report` / `four-experiment-plan` /
 > `routing-thresholds-ablation` / `e1a` / `e1b` / `e2` / `p4-post-fetch-floor` / `qa0` /

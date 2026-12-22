@@ -1,228 +1,575 @@
-# README_new —— 融合索引增强模块（Mandol / 方向 2.2）
+# Mandol 融合索引增强模块（方向 2.2）
 
-> 本文件只讲**新增的融合索引增强模块**：做了什么、怎么用、怎么评测、结果与限制。
-> 原项目的说明见 `README_old.md` / `README_CN.md`；结论与实验细节见 `docs/final-report.md`；
-> 代码级参考见 `docs/technical-reference.md`。
->
-> 一句话：**在原有"按空间成员关系检索 + 仅析取"的基础上，把结构化硬条件（属性 / 图关系 / 时间）
-> 与其任意合取、析取组合接进检索管线，并配一个"先算集合、再决定怎么检索"的查询规划器。**
-> 原有软检索通道、召回后端与对外接口保持不变；`constraints=None` 时行为与基线逐位相同。
+本项目在原有 Mandol 智能体记忆系统的基础上，对记忆检索模块进行了扩展。
+
+原系统主要根据记忆所属的空间进行检索，条件之间仅支持析取关系。本项目进一步引入了属性、时间和图关系等检索条件，支持多种条件之间的逻辑组合，并实现了查询规划器，根据不同条件的执行成本和筛选效果选择合适的检索策略。
+
+在实现过程中，尽可能保留了原有的语义检索方式、召回后端和对外接口。当用户没有指定额外的检索条件（`constraints=None`）时，系统的检索行为与原系统保持一致。
+
+本文主要介绍新增模块的功能、使用方法及实验结果。其他相关文档如下：
+
+- [README_old.md](README_old.md)：原项目的英文说明文档。
+- [README_CN.md](README_CN.md)：原项目的中文说明文档。
+- [实验报告](docs/final-report.md)：实验设计、结果分析及总结。
+- [技术文档](docs/technical-reference.md)：各模块的具体实现及接口说明。
 
 ---
 
-## 1. 实现了什么
+## 1. 主要工作
 
-### 1.1 四条核心能力
+### 1.1 功能介绍
 
-- **将记忆检索从仅支持空间成员关系，扩展到可以根据记忆属性、图中关系、语义相似性、时间条件等条件来进行检索，其中时间条件可以是事件时间或记录时间。**
-- **从仅有析取关系扩展到可以支持任意合取、析取关系**（并可带 `Not` 取反）。
-- **实现查询规划，即对给定的条件组合，系统需能选择候选集的生成方式与执行顺序而非固定单一路径。如当某个条件筛选后剩余候选较少时，先执行该条件。**
-- **检索效果不低于原基线；维护成本上，尽量不破坏现有接口、召回后端等；并报告访问开销。**
+本项目主要完成了以下四个方面的工作。
 
-对应的实现位置（都在 `src/mandol/query/`）：
+#### （1）扩展记忆检索条件
 
-| 能力 | 代码 |
+在原有空间成员关系检索的基础上，增加了以下几种检索方式：
+
+- 属性检索，例如根据说话人、记忆类型、记忆层级等属性筛选记忆。
+- 时间检索，根据事件发生时间或记忆记录时间筛选记忆。
+- 图关系检索，根据记忆之间的连接关系，查找指定跳数内的相关记忆。
+- 语义检索，保留原系统基于语义相似度的检索方式，并支持与上述条件结合使用。
+
+其中，属性、时间和图关系可以作为硬条件，限定参与语义检索或最终返回的记忆范围。
+
+#### （2）支持复合条件查询
+
+原系统仅支持条件之间的析取关系。本项目引入了树形结构来表示查询条件，支持合取（AND）、析取（OR）和取反（NOT）操作，并允许这些操作任意嵌套。
+
+例如，可以查询满足以下条件的记忆：
+
+> 说话人为 Caroline，事件发生在 2023 年 5 月 8 日，并且记忆层级为 L0，或者说话人为 Caroline、事件发生在同一天且记忆不属于 session_9。
+
+其逻辑表达式为：
+
+```text
+speaker = Caroline
+AND event_time ∈ [2023-05-08, 2023-05-09)
+AND (memory_level = L0 OR NOT(session_id = session_9))
+```
+
+#### （3）实现查询规划
+
+对于同一组查询条件，不同的执行顺序和检索策略可能会带来不同的访问开销。
+
+为此，本项目实现了查询规划器（Planner），根据各个条件的预计执行成本和选择率，生成相应的执行计划。
+
+例如，对于两个需要同时满足的条件，如果其中一个条件执行成本较低，并且能够排除大部分记忆，则可以优先执行该条件，减少后续操作需要处理的候选数量。
+
+此外，系统还会根据满足硬条件的候选记忆占全部记忆的比例，选择先过滤再进行语义检索，或先进行语义检索再过滤。
+
+#### （4）兼容原有系统并评估检索开销
+
+新增模块通过统一的数据访问接口获取记忆及其索引信息，复用原系统的语义检索和剪枝功能，尽量减少对已有代码的修改。
+
+同时，系统记录了查询过程中各个操作的输入规模、输出规模、执行时间及实际采用的过滤策略，便于分析检索效果和访问开销。
+
+### 1.2 主要代码
+
+新增的查询模块主要位于 `src/mandol/query/` 目录下。
+
+| 文件 | 主要内容 |
 |---|---|
-| 条件协议与遍历（新增节点不改基类） | `constraints.py`：`Constraint`（`is_composite/children/walk/leaves`）、`AttrCond`、`TimeRange`、`GraphHop`、`Not`、`ConstraintSet`（`all_of` / `any_of`） |
-| 属性 / 时间 / 图的索引与"能力缺失"语义 | `attr_index.py`（postings）、`time_index.py`（按轴排序 + 区间）、`memory_context.py`（`SemanticMemoryContext`）、`context.py`（`ConstraintContext` 协议） |
-| 集合段算子与成本 | `operators.py`：`AttributeFilter` / `TimeFilter` / `GraphExpand` / `VectorSearch` |
-| **查询规划** | `planner.py`：`Planner`、`Plan`、`SetPhaseNode`（成本视图）、`FilterRouting`、`_over_fetch`、单阈值路由 `ROUTING_THRESHOLD = 0.3` |
-| 执行与可观察性 | `executor.py`：`Executor.run(plan)` / `execute(...)`、`ExecutionResult`（候选集 + trace + 实测路由 + notes + prune）、`post_fetch_depth`（4K 下限） |
-| 检索侧接线 | `core/semantic_graph.py::constraint_context()` 与 `query()` |
+| `constraints.py` | 定义属性、时间、图关系等查询条件，以及复合条件的组织和遍历方式 |
+| `attr_index.py` | 实现属性倒排索引 |
+| `time_index.py` | 实现事件时间和记录时间索引，支持时间区间查询 |
+| `context.py` | 定义统一的数据访问接口 `ConstraintContext` |
+| `memory_context.py` | 实现数据访问接口，负责访问实际记忆数据及相关索引 |
+| `operators.py` | 实现属性过滤、时间过滤、图扩展和向量检索等算子 |
+| `planner.py` | 估计执行成本和选择率，生成执行计划并选择过滤策略 |
+| `executor.py` | 执行查询计划，完成候选集计算、语义检索和执行信息记录 |
+| `../core/semantic_graph.py` | 将新增查询模块接入原有记忆系统，提供统一查询入口 |
 
-### 1.2 综合结论（按实验读数）
+### 1.3 实验结论
 
-综合上述实验结果，**融合索引增强模块能够有效提高硬条件检索的准确性和召回率，保证返回的记忆满足指定约束。**
+实验结果表明，在给定正确硬条件的情况下，融合索引增强模块能够明显提高检索的召回率，并保证返回的记忆满足指定条件。
 
-在自然语言问答场景下，**当检索数量较少时，硬条件过滤能够排除部分无关记忆，提高正确证据的排名，从而改善问答准确率。
-然而，随着检索数量增加，解析器引入的错误约束可能导致正确证据被提前排除，限制召回率的进一步提升。
-引入弃证感知机制后，证据保留率有所改善，但最终问答准确率的提升并不显著。**
+在自然语言问答场景下，当检索数量较少时，硬条件过滤能够排除部分无关记忆，提高正确证据的排名，从而改善问答准确率。但随着检索数量增加，解析器提取的错误条件可能提前排除正确证据，限制召回率的进一步提升。
 
-消融实验表明，**前过滤能够有效缓解后过滤导致的候选数量不足问题，设置过取数量下限也能够进一步减少召回损失。
-不过，在当前数据规模下，动态路由相较于固定前过滤尚未表现出明显的性能优势。**
+针对这一问题，我们尝试在条件解析过程中引入弃证感知机制，要求大语言模型在提取条件时考虑该条件是否可能排除正确证据。实验中，正确证据的保留率有所提高，但最终问答准确率的变化并不显著。
+
+过滤策略的消融实验表明，前过滤能够有效缓解后过滤导致的返回数量不足问题。对于后过滤，适当增加初始检索数量也可以减少召回损失。不过，在目前的数据规模下，动态选择过滤策略相比固定采用前过滤尚未表现出明显优势。
 
 ---
 
-## 2. 怎样使用
+## 2. 使用方法
 
-### 2.1 一条复合查询（Python）
+### 2.1 构造复合查询
+
+下面以一个包含属性、事件时间和逻辑组合的查询为例，介绍新增模块的使用方法。
 
 ```python
+from datetime import datetime
+
 from mandol.query import (
-    AttrCond, TimeRange, GraphHop, TimeAxis, all_of, any_of, Not,
+    AttrCond, TimeRange, GraphHop, TimeAxis,
+    all_of, any_of, Not,
     MemoryQuery, Planner, Executor,
 )
 
-# 1) 硬条件：任意合取 / 析取 / 取反；属性、时间、图关系都能混着写
+# 构造查询条件
 cond = all_of(
-    AttrCond("speaker", "Caroline"),          # 属性（speaker 已入属性词表）
-    TimeRange(axis=TimeAxis.EVENT,
-              start=datetime(2023, 5, 8), end=datetime(2023, 5, 9)),   # 事件时间窗
+    AttrCond("speaker", "Caroline"),
+    TimeRange(
+        axis=TimeAxis.EVENT,
+        start=datetime(2023, 5, 8),
+        end=datetime(2023, 5, 9),
+    ),
     any_of(
         AttrCond("memory_level", "L0"),
         Not(AttrCond("session_id", "session_9")),
     ),
 )
 
-# 2) 一条查询 = 软（语义文本）+ 硬（条件树）+ 检索规格
-query = MemoryQuery(semantic_text="When did Caroline go to the group?",
-                    constraints=cond, top_k=10)
-
-# 3) 规划（只读倒排规模做成本/择性估计，不执行任何约束）
-plan = Planner(ctx).plan(query)         # ctx 来自 graph.constraint_context()
-print(plan.as_dict())                   # 路由、估计择性、过取深度、递归计划树、notes
-
-# 4) 执行，拿到结果 + 证据
-result = Executor(ctx, retriever).run(plan)
-result.hits                             # 最终命中
-result.candidates                       # 合格单元集合（集合段产物）
-result.routing / result.estimated_routing / result.routing_changed
-result.trace                            # 每步算子、成本、输入/输出规模、耗时
-result.notes                            # 为什么这么安排 / 结果为何被削短
+# 将自然语言查询与硬条件结合
+query = MemoryQuery(
+    semantic_text="When did Caroline go to the group?",
+    constraints=cond,
+    top_k=10,
+)
 ```
 
-### 2.2 走生产入口（一条龙）
+一条查询主要包含三个部分：
+
+- `semantic_text`：用于计算语义相似度的自然语言文本。
+- `constraints`：检索结果需要满足的硬条件。
+- `top_k`：希望返回的记忆数量。
+
+构造查询后，可以分别调用规划器和执行器，查看查询计划及执行结果。
+
+```python
+# 获取数据访问上下文
+ctx = graph.constraint_context()
+
+# 生成并查看执行计划
+plan = Planner(ctx).plan(query)
+print(plan.as_dict())
+
+# 执行查询，retriever 为接入的检索器
+result = Executor(ctx, retriever).run(plan)
+
+# 查看检索结果
+print(result.hits)
+
+# 查看满足硬条件的候选集合
+print(result.candidates)
+
+# 查看预计和实际采用的过滤策略
+print(result.estimated_routing)
+print(result.routing)
+print(result.routing_changed)
+
+# 查看各个操作的执行情况及相关说明
+print(result.trace)
+print(result.notes)
+```
+
+规划阶段主要利用已有索引中的统计信息估计执行成本和选择率，具体的条件求值由执行器完成。
+
+### 2.2 通过原系统接口进行查询
+
+实际使用时，可以直接通过 `SemanticGraph` 提供的接口完成查询。
 
 ```python
 graph = SemanticGraph.load_graph("<conv-xx 快照目录>")
-result = graph.query(query)                    # 规划 + 执行 + 检索
-plan   = graph.query(query, plan_only=True)    # 只看计划，不检索
+
+# 完成查询规划、条件求值和语义检索
+result = graph.query(query)
+
+# 如果只希望查看执行计划
+plan = graph.query(query, plan_only=True)
 ```
 
-`graph.constraint_context()` 负责建（并缓存、按 `_data_version` 自动重建）索引上下文；
-`mandol.query` 与 `faiss` / `rustworkx` / 模型**无 import 依赖**（局部 import 接线）。
+`graph.constraint_context()` 负责构建和缓存索引。当记忆数据发生变化时，系统会根据 `_data_version` 判断是否需要重建索引。
 
-### 2.3 条件能表达什么
+查询模块本身不直接依赖 `faiss`、`rustworkx` 或具体的模型实现，相关功能由原系统接入。
 
-| 条件 | 写法 | 语义要点 |
+### 2.3 支持的查询条件
+
+| 条件类型 | 使用示例 | 说明 |
 |---|---|---|
-| 属性 | `AttrCond("speaker", "Caroline")` | 未索引属性 + `MissingPolicy.EXCLUDE` → **空集且不报错**（有用例钉住）；`KEEP` 则保留缺该属性的单元 |
-| 时间 | `TimeRange(axis=TimeAxis.EVENT \| RECORD, start, end)` | **轴必须显式给**（两轴覆盖互补）；区间半开 `[start, end)`；`record` 轴在 conv-26 上 `distinct=1` → 退化，`resolution_note` 会提醒 |
-| 图 | `GraphHop(seed_uid, hops, rel_types=..., direction=..., max_neighbors_per_hop=...)` | 结果是**候选集**不是打分通道；有扇出上限（契约的一部分） |
-| 逻辑 | `all_of(...)` / `any_of(...)` / `Not(...)` / 直接 `ConstraintSet` | 任意嵌套；`Not` 的三值取反由 `Constraint.evaluate` 决定，不再展开成过滤器 |
+| 属性条件 | `AttrCond("speaker", "Caroline")` | 筛选指定属性值的记忆 |
+| 事件时间 | `TimeRange(axis=TimeAxis.EVENT, start=..., end=...)` | 根据事件发生时间筛选 |
+| 记录时间 | `TimeRange(axis=TimeAxis.RECORD, start=..., end=...)` | 根据记忆记录时间筛选 |
+| 图关系 | `GraphHop(seed_uid, hops=2)` | 查找从指定节点出发，在规定跳数内可达的记忆 |
+| 合取 | `all_of(A, B)` | 同时满足 A 和 B |
+| 析取 | `any_of(A, B)` | 至少满足 A 和 B 中的一个 |
+| 取反 | `Not(A)` | 对条件 A 进行逻辑取反 |
 
-### 2.4 路由与过取（唯一阈值）
+使用时需要注意以下几点：
 
+- 属性条件支持设置缺失值的处理方式。`MissingPolicy.EXCLUDE` 会排除缺少对应属性的记忆，`KEEP` 则保留这些记忆。如果查询的属性未建立索引，使用 `EXCLUDE` 时会返回空集。
+- 时间条件需要显式指定时间轴，时间区间采用左闭右开形式 `[start, end)`。部分会话中的记录时间区分度较低，例如 `conv-26` 中记录时间只有一个不同取值，系统会通过 `resolution_note` 给出提示。
+- 图关系查询支持指定关系类型、遍历方向及每跳的最大邻居数量。图遍历用于生成候选集合，不直接参与语义相似度打分。
+- 复合条件允许任意嵌套。涉及属性缺失等情况时，`Not` 按照条件求值中定义的三值逻辑处理。
+
+### 2.4 过滤策略与过取机制
+
+系统支持两种过滤策略。
+
+| 策略 | 执行方式 |
+|---|---|
+| 前过滤（Pre-filter） | 先得到满足硬条件的候选集合，再在该集合内进行语义检索 |
+| 后过滤（Post-filter） | 先在全部记忆中进行语义检索，再从检索结果中排除不满足硬条件的记忆 |
+
+为了选择合适的过滤策略，系统将选择率定义为：
+
+$$
+\rho = \frac{|C|}{|U|}
+$$
+
+其中，$C$ 表示满足硬条件的候选集合，$U$ 表示当前查询范围内的全部记忆。
+
+默认情况下，系统采用以下规则：
+
+- 当 $\rho \leq 0.3$ 时，采用前过滤。
+- 当 $\rho > 0.3$ 时，采用后过滤。
+
+查询规划器首先根据估计选择率生成执行计划。执行器完成候选集合计算后，再根据实际选择率判断是否需要调整过滤策略。
+
+如果实际采用的策略与原计划不同，系统会在 `ExecutionResult.routing_changed` 和 `ExecutionResult.notes` 中记录相关信息。
+
+#### 后过滤中的过取机制
+
+采用后过滤时，如果用户请求返回 10 条记忆，系统只进行一次 Top-10 语义检索，那么经过硬条件过滤后，最终可能只剩下 5 条甚至更少。
+
+为减少这种情况，系统会在语义检索阶段适当增加初始检索数量，即采用过取（Over-fetch）机制。
+
+设用户请求的记忆数量为 $K$，估计选择率为 $\hat{\rho}$，规划器计算的过取数量为：
+
+$$
+\mathrm{over\_fetch}
+=
+\max\left(
+K,
+\min\left(
+\left\lceil\frac{K}{\hat{\rho}}\right\rceil,
+20K
+\right)
+\right)
+$$
+
+考虑到估计选择率可能与实际情况存在偏差，执行器进一步将后过滤的初始检索数量下限设为 $4K$，同时保证检索数量不超过当前记忆总数。
+
+$$
+\mathrm{fetch}
+=
+\min\left(
+|U|,
+\max(K,\mathrm{over\_fetch},4K)
+\right)
+$$
+
+例如，当用户请求返回 10 条记忆，规划器估计需要检索 25 条时，如果记忆数量充足，执行器会先检索 40 条记忆，再进行硬条件过滤。
+
+过滤策略的选择阈值可以通过以下方式修改：
+
+```python
+planner = Planner(ctx, routing_threshold=0.3)
 ```
-ρ = |候选集| / |当前宇宙|
-ρ ≤ ROUTING_THRESHOLD(0.3)  → pre-filter：把候选集下推为 candidate_uids，只在合格集内检索
-ρ >  0.3                    → post-filter：全局检索后过滤，必须**过取**
-over_fetch = max(top_k, min(ceil(top_k / ρ̂), top_k * 20))     （只在 post 时非零）
-post 实际请求深度 = post_fetch_depth(top_k, over_fetch, universe)
-                  = min(universe, max(top_k, over_fetch, 4 * top_k))   ← P4 的 4K 下限
-```
 
-* 阈值可用 `Planner(ctx, routing_threshold=T)` 覆盖并**随 `Plan` 携带**；
-  `T=0` 恒 post、`T=1` 恒 pre（消融用）。
-* 计划里的路由是**估计**；集合段跑完后执行器按**实测**择性重判，不一致会写进
-  `ExecutionResult.notes` 与 `routing_changed`。
-* `execute()`（不经 `Plan`）只提供候选集 / trace / 剪枝 / hits，**没有路由判定**。
+在消融实验中，将阈值设置为 0 或 1，分别用于测试固定后过滤和固定前过滤策略。
 
-### 2.5 可观察性（排查"为什么结果这么少"）
+需要注意的是，直接调用 `execute()` 时不会进行基于执行计划的路由判断。如果需要使用上述动态过滤策略，应通过 `Executor.run(plan)` 或 `graph.query()` 执行查询。
 
-`ExecutionResult` 的 `candidates / hits / trace / routing / estimated_routing / notes / prune /
-opaque_evaluations` 能回答六个问题：合格集是否为空、检索跑没跑/在哪个作用域、剪枝是否砍短、
-post 全局截断是否凑不满 `top_k`、计划估计是否判错路由、树是否真的被下推
-（`used_tree_evaluation` + `opaque_evaluations`）。
-盲区（已记录在 `docs/execution-result-observability.md`）：**未索引属性与"无匹配"在结果上不可区分**；
-`fetch` 与实际择性未进字段（只在 `notes` 文本里）；`trace` 的 `elapsed_ms` 缺 `external_scope` 一步。
+### 2.5 查看查询执行过程
+
+为了方便分析检索结果，执行器通过 `ExecutionResult` 统一返回查询结果及相关执行信息。
+
+| 字段 | 含义 |
+|---|---|
+| `candidates` | 满足硬条件的候选集合 |
+| `hits` | 最终返回的检索结果 |
+| `trace` | 各个算子的输入规模、输出规模、执行成本及耗时 |
+| `estimated_routing` | 规划阶段预计采用的过滤策略 |
+| `routing` | 实际采用的过滤策略 |
+| `routing_changed` | 执行过程中是否调整了过滤策略 |
+| `prune` | 剪枝过程的相关信息 |
+| `notes` | 执行过程中的补充说明 |
+| `used_tree_evaluation` | 是否使用了树形求值方式 |
+| `opaque_evaluations` | 未被拆分为具体执行算子的求值次数 |
+
+例如，当用户请求返回 50 条记忆，但系统只返回了 20 条时，可以先查看 `candidates` 的大小，判断满足条件的记忆是否本身就不足 50 条，再结合 `trace`、`routing` 和 `prune` 判断是否在语义检索、后过滤或剪枝过程中损失了部分结果。
+
+目前，执行信息仍存在一些不足。例如，查询未建立索引的属性和查询已建立索引但没有匹配结果的属性，都可能得到空集；实际选择率和初始检索数量主要记录在 `notes` 中，还没有独立字段。
+
+更详细的说明见 [执行结果与可观察性](docs/execution-result-observability.md)。
 
 ---
 
-## 3. 怎样评测
+## 3. 实验与评测
 
-全部评测脚本在 `tools/`，产物在 `experiments/`。**除两条标"付费"的解析/回答步骤外都能离线复算。**
+### 3.1 实验设计
+
+为了分别考察检索模块本身的效果、查询规划的合理性，以及在自然语言问答场景中的实际表现，我们设计了四组实验。
+
+| 实验 | 实验目的 | 实验数据 | 主要指标 |
+|---|---|---|---|
+| E1 硬条件检索实验 | 验证给定正确条件后，系统能否准确检索满足条件的记忆 | 70 条构造查询，1,390 个记忆单元 | Recall@K、Purity@K、RER@K |
+| E2 过滤策略消融实验 | 分析不同过滤策略、路由阈值及过取机制对检索效果和开销的影响 | 与 E1 相同 | Recall@50、RER@50、返回不足次数、各阶段耗时 |
+| E3 条件解析实验 | 分析从自然语言问题中提取的硬条件能否有效缩小检索范围，同时保留正确证据 | 4 个会话中 755 道带有证据标注的问题 | TR、ERR、EER、CRR |
+| E4 端到端问答实验 | 验证引入硬条件检索后，最终问答效果是否得到改善 | 与 E3 相同 | 证据 Recall@K、回答 Accuracy@K、配对 Bootstrap 置信区间 |
+
+其中，E1 和 E2 直接使用构造好的查询条件，避免自然语言解析误差对检索模块评测产生影响。E3 和 E4 则使用原始自然语言问题，进一步考察系统在实际问答场景中的表现。
+
+### 3.2 实验结果
+
+#### E1 硬条件检索实验
+
+本实验使用 `conv-26` 会话中的 1,390 个记忆单元，构造了 70 条包含不同类型硬条件的查询，并通过独立求值得到每条查询对应的标准答案集合。
+
+原系统与增强系统的检索结果如下。
+
+| K | 系统 | Recall@K | Purity@K | RER@K |
+|---:|---|---:|---:|---:|
+| 1 | 原系统 | 0.0090 | 0.4143 | 0.4143 |
+| 1 | 增强系统 | 0.0653 | 1.0000 | 1.0000 |
+| 10 | 原系统 | 0.0895 | 0.4029 | 0.4057 |
+| 10 | 增强系统 | 0.3834 | 1.0000 | 1.0000 |
+| 50 | 原系统 | 0.2404 | 0.3363 | 0.4212 |
+| 50 | 增强系统 | 0.7000 | 1.0000 | 0.9989 |
+
+当 K=50 时，增强系统的 Recall@50 从 0.2404 提升至 0.7000，Purity@50 从 0.3363 提升至 1.0000，说明返回的记忆均满足给定的硬条件。
+
+同时，RER@50 达到 0.9989，表明在给定返回数量限制的情况下，系统实际命中的合格记忆数量已经接近理论上限。
+
+#### E2 过滤策略消融实验
+
+本实验对比了固定前过滤、固定后过滤以及不同阈值下的动态过滤策略，并进一步考察了过取机制的影响。
+
+实验结果如下：
+
+- 当路由阈值在 0.20 至 0.50 之间变化时，Recall@50 均为 0.7000，RER@50 均为 0.9989，只有 1 条查询出现返回数量不足的情况。
+- 固定后过滤的检索效果相对较差，主要原因是初始语义检索得到的结果中，满足硬条件的记忆数量不足。
+- 将后过滤的初始检索数量下限设为 4K 后，返回数量不足的查询由 13 条减少至 1 条。
+- 动态过滤策略与固定前过滤的检索质量基本一致，端到端执行时间中位数的差异小于 1%。
+
+因此，在当前实验规模下，设置过取数量下限能够有效减少后过滤造成的召回损失，但动态选择过滤策略的优势尚不明显。
+
+#### E3 条件解析实验
+
+在自然语言问答中，用户通常不会直接提供结构化查询条件，因此需要先从问题中提取相应的属性、时间等信息。
+
+我们比较了规则解析器、直接使用大语言模型提取条件，以及引入弃证感知机制的大语言模型三种方法。
+
+弃证感知机制要求模型在提取每个条件前，考虑是否存在不满足该条件、但仍然能够回答原问题的记忆。如果存在这种可能，则尽量不将该条件作为硬条件。
+
+| 解析方式 | TR | ERR ↑ | EER ↓ | CRR ↑ |
+|---|---:|---:|---:|---:|
+| 规则解析器 | 91.9% | 83.3% | 20.3% | 55.3% |
+| LLM 直接提取 | 98.1% | 77.7% | 23.3% | 60.0% |
+| LLM + 弃证感知 | 87.9% | 83.1% | 19.9% | 53.3% |
+
+直接使用大语言模型能够为更多问题提取硬条件，也能进一步缩小候选范围，但部分条件会将正确证据一并排除。
+
+引入弃证感知机制后，模型在提取条件时更加谨慎，证据保留率由 77.7% 提高至 83.1%，与规则解析器的结果接近。同时，候选范围的缩减程度也有所下降。
+
+#### E4 端到端问答实验
+
+在条件解析实验的基础上，我们进一步将检索得到的记忆提供给回答模型，比较不同检索方式下的最终问答准确率。
+
+下表给出了确认集上 K=1 时各组问答准确率的宏平均结果。
+
+| 实验组 | 检索方式 | Accuracy@1 |
+|---|---|---:|
+| D0 | 原系统 | 0.5430 |
+| D1 | 规则解析器 + 增强检索 | **0.6250** |
+| D2 | LLM 直接提取条件 + 增强检索 | 0.6090 |
+| D3 | LLM 弃证感知 + 增强检索 | 0.6152 |
+
+当只检索一条记忆时，使用规则解析器的增强系统取得了最高的问答准确率。
+
+进一步进行配对 Bootstrap 分析，结果如下。
+
+| 对比组 | 配对准确率差值 | 置信区间是否包含 0 |
+|---|---:|---|
+| D1 − D0 | +0.0914 | 否 |
+| D2 − D1 | −0.0093 | 是 |
+| D3 − D1 | −0.0066 | 是 |
+| D3 − D2 | +0.0026 | 是 |
+
+规则解析器配合增强检索能够显著改善该设置下的问答效果。两种大语言模型解析方式与规则解析器之间的差异均未达到统计显著水平。
+
+虽然弃证感知机制提高了正确证据的保留率，但这种改善并未明显反映在最终问答准确率上。
+
+完整实验结果及分析见 [实验报告](docs/final-report.md)。
+
+### 3.3 实验复现
+
+评测脚本位于 `tools/` 目录下，实验结果保存在 `experiments/` 目录中。
+
+在已有实验数据和模型输出完整的情况下，可以离线重新计算各项指标并生成结果表格。重新调用大语言模型进行条件解析、问答和判决时，需要配置 `DEEPSEEK_API_KEY`，并会产生相应的 API 调用费用。
+
+以下命令使用 PowerShell，在项目根目录下执行。
+
+#### 环境设置
 
 ```powershell
-set PYTHONUTF8=1 ; set HF_HUB_OFFLINE=1 ; set TRANSFORMERS_OFFLINE=1
-cd <repo>
+$env:PYTHONUTF8 = "1"
+$env:HF_HUB_OFFLINE = "1"
+$env:TRANSFORMERS_OFFLINE = "1"
+```
 
-# --- 一致性 / 回归（离线） ---------------------------------------------------
-python tools/verify_index_against_oracle.py     # 70/70；63 平坦 / 7 递归；opaque 6；pre 66 / post 4
-python tools/verify_routing_collapse.py         # P6 等价性 6/6（取消 in_filter 不改任何执行）
-foreach ($f in 'test_planner','test_operators','test_query_layer','test_index_layer',
-               'test_metrics','test_wiring','test_time_fields','test_tower_space_map') {
-  python "tests\$f.py" }                        # 8 套 249/249
-python tools/final_acceptance.py                # 41/41（含 J：三份 tables.json 离线重算逐字段一致）
+#### 正确性验证与回归测试
 
-# --- 四个实验（离线出表） ----------------------------------------------------
-python tools/build_e1_e2_tables.py --json experiments\e1_e2\tables.json   # E1 检索能力 + E2 阈值消融
-python tools/build_e3_tables.py    --json experiments\e3\tables.json      # E3 条件解析质量
-python tools/build_e4_tables.py    --json experiments\e4\tables.json      # E4 端到端 QA
+```powershell
+# 对比索引查询结果与标准答案集合
+python tools/verify_index_against_oracle.py
 
-# --- 付费步骤（需要 DEEPSEEK_API_KEY；本仓库已完成，重跑才会花钱） -----------
-python tools/run_routing_experiment.py --sample conv-26 --out experiments\e1_rerun  # 本地检索，不付费
+# 验证路由逻辑简化前后的等价性
+python tools/verify_routing_collapse.py
+
+# 运行各模块的单元测试
+foreach ($f in 'test_planner','test_operators','test_query_layer',
+               'test_index_layer','test_metrics','test_wiring',
+               'test_time_fields','test_tower_space_map') {
+    python "tests\$f.py"
+}
+
+# 运行最终验收测试
+python tools/final_acceptance.py
+```
+
+当前记录的测试结果如下。
+
+| 测试内容 | 通过情况 |
+|---|---:|
+| 索引查询与标准答案一致性验证 | 70/70 |
+| 路由逻辑等价性验证 | 6/6 |
+| 8 组单元测试 | 249/249 |
+| 最终验收测试 | 41/41 |
+
+#### 根据已有实验数据重新生成结果表格
+
+```powershell
+# E1 硬条件检索实验和 E2 消融实验
+python tools/build_e1_e2_tables.py --json experiments\e1_e2\tables.json
+
+# E3 条件解析实验
+python tools/build_e3_tables.py --json experiments\e3\tables.json
+
+# E4 端到端问答实验
+python tools/build_e4_tables.py --json experiments\e4\tables.json
+```
+
+#### 重新运行实验
+
+```powershell
+# 重新运行本地检索实验
+python tools/run_routing_experiment.py --sample conv-26 --out experiments\e1_rerun
+
+# 使用大语言模型提取查询条件
 python tools/run_e3_llm_parse.py --session <id> [--variant evict-safe] [--assemble|--revalidate]
+
+# 评估检索结果对正确证据的覆盖情况
 python tools/run_qa_evidence_eval.py --sample <id> [--arms C3_llm --llm-conditions <file>]
+
+# 生成回答并评估问答准确率
 python tools/run_qa_answer_eval.py --session <id> --arms C3_llm --k 1 --k 10 --resume
 ```
 
-### 3.1 四个实验各测什么
+其中，`<id>` 和 `<file>` 需要替换为实际的会话编号和文件路径，方括号中的内容为可选参数。
 
-| 实验 | 问题 | 数据 | 指标 |
-|---|---|---|---|
-| **E1** 硬条件检索能力 | 给定正确条件，能否准确检索？ | 70 条合成条件查询 + Oracle 标准集合（conv-26，1,390 单元） | Recall@K / Purity@K / RER@K（K=1,5,10,50） |
-| **E2** 过滤策略与阈值消融 | 需要动态路由吗？阈值合理吗？ | 同上 70 条 | R@50、RER@50、shortfall、set/score/e2e 分阶段耗时 |
-| **E3** 条件解析质量 | LLM 能否从自然语言提出**有用且不伤证据**的硬条件？ | 755 条有标注证据的 QA（4 会话） | TR / ERR↑ / EER↓ / CRR↑ |
-| **E4** 端到端 QA | 组合起来能否改善问答？ | 同上 755 条 | 证据 Recall@K、回答 Accuracy@K、配对 bootstrap CI |
+### 3.4 评测指标及注意事项
 
-### 3.2 关键结果（详细表见 `docs/final-report.md`）
+设满足查询条件的标准记忆集合为 $G$，系统实际返回的前 K 条记忆集合为 $R_K$，则本实验使用的主要检索指标定义如下。
 
-**E1（最终生产配置，baseline → enhanced）**
+$$
+\mathrm{Recall@K}
+=
+\frac{|R_K \cap G|}{|G|}
+$$
 
-| K | Recall | Purity | RER |
-|---:|---:|---:|---:|
-| 1 | 0.0090 → **0.0653** | 0.4143 → **1.0000** | 0.4143 → **1.0000** |
-| 10 | 0.0895 → **0.3834** | 0.4029 → **1.0000** | 0.4057 → **1.0000** |
-| 50 | 0.2404 → **0.7000** | 0.3363 → **1.0000** | 0.4212 → **0.9989** |
+$$
+\mathrm{Purity@K}
+=
+\frac{|R_K \cap G|}{|R_K|}
+$$
 
-**E2**：阈值 `[0.20, 0.50]` 完全平坦（R@50 0.7000、RER 0.9989、shortfall 1）；
-**动态路由相对 always-pre 无可测的质量或效率收益**（e2e P50 差 <1%）；always-post 明显更差（浅池），
-而 **4K 下限把 shortfall 从 13 降到 1**。
+$$
+\mathrm{RER@K}
+=
+\frac{|R_K \cap G|}{\min(K,|G|)}
+$$
 
-**E3**（四臂）：规则解析器 TR 91.9% / ERR 83.3% / EER 20.3% / CRR 55.3%；
-LLM 忠实抽取 98.1% / 77.7% / 23.3% / 60.0%；**LLM + 弃证感知 87.9% / 83.1% / 19.9% / 53.3%**
-（只做减法：0 题新增条件）。
+Recall@K 衡量检索结果覆盖了多少满足条件的记忆，Purity@K 衡量实际返回的记忆中有多少满足条件，RER@K 则衡量实际命中数量与理论最大命中数量的比例。
 
-**E4**（确认集宏平均 Acc@1）：D0 0.5430 · **D1 0.6250** · D2 0.6090 · D3 0.6152。
-配对差分 D1−D0 **+0.0914**（不跨 0）；D2−D1 −0.0093、D3−D1 −0.0066、D3−D2 +0.0026（**CI 全跨 0**）。
+例如，当记忆库中只有 20 条记忆满足条件，而用户请求返回 50 条时，如果系统返回了全部 20 条合格记忆，则 Recall@50、Purity@50 和 RER@50 均为 1。
 
-### 3.3 评测纪律（写论文/报数时请照着做）
+在分析实验结果时，还需要注意以下几点：
 
-* **两个分母两个指标**：`Purity@K = |top-K∩GT| / min(K, returned)`；`precision@K` 分母恒为 K。
-  70 条查询里 36 条 |GT|<50，两者 K=50 时是 1.0000 vs 0.6646 —— 不要混用。
-* **比值型指标要连分母（universe/context）一起引用**：同一个 70 条在每塔上下文下是
-  47 `pre_filter` + 23 `post_filter`，在合并宇宙（1,390）下是 66 `pre` + 4 `post`。
-* `trace` 里的 `elapsed_ms` 只能做**步骤间对照**，不能当端到端延迟；`over_fetch` 是**请求深度**。
-* 判断"树被下推"要看 `opaque_evaluations == 0`，不是 `used_tree_evaluation`。
-* 回答层复用：**只有 (k, 问题, 上下文) 三者全等才可复用**（早期键只含 (k, 上下文) →
-  330/301 个 cell 跨题复制答案，已修复并重跑；见 `p001/q4/test_reuse_cell.py`）。
+- Purity@K 的分母为实际返回数量，Precision@K 的分母固定为 K。本实验的 70 条查询中，有 36 条查询满足条件的记忆总数少于 50 条，因此两项指标存在较大差异。增强系统的 Purity@50 为 1.0000，而 Precision@50 为 0.6646。
+- 选择率与当前查询范围有关。同样的 70 条查询，分别在各记忆塔内计算选择率时，有 47 条采用前过滤、23 条采用后过滤；在合并后的 1,390 个记忆单元中计算时，则有 66 条采用前过滤、4 条采用后过滤。
+- `trace` 中的 `elapsed_ms` 记录各个执行步骤的耗时，不能直接作为完整查询的端到端延迟。
+- `over_fetch` 表示初始请求检索的记忆数量，并不代表最终返回数量。
+- 判断复合条件是否完全拆分为具体算子执行时，需要结合 `opaque_evaluations` 判断，仅查看 `used_tree_evaluation` 无法确定。
+- 在问答实验中，仅当检索数量、问题文本和输入上下文完全相同时，才允许复用已有回答。早期实验中曾出现不同问题复用同一回答的情况，该问题已修复，相关实验也已重新运行。
 
 ---
 
-## 4. 目录与产物
+## 4. 项目目录
 
-```
-src/mandol/query/            新增/改动的查询层（protocol/索引/算子/planner/executor）
-src/mandol/core/semantic_graph.py   constraint_context() 与 query() 接线
-tests/                       8 套 249 条（含 planner/operators/query_layer/index_layer）
-tools/                       评测与对账脚本（见 §3）；build_e1_e2 / build_e3 / build_e4 出表
-docs/                        final-report.md（主）、technical-reference.md、3 份设计文档
-experiments/                 e1_e2/ e3/ e4/ e1_rerun/ + 历史 e1a/ e1b/ e2/ q1*/ q2/
-data/                        冻结件（条件、词表、证据映射、LLM 条件）；不进 git，sha 记在报告
+以下列出与本次工作相关的主要目录和文件。
+
+```text
+Mandol/
+├── src/mandol/
+│   ├── query/                      # 新增的查询模块
+│   │   ├── constraints.py          # 查询条件
+│   │   ├── context.py              # 数据访问接口
+│   │   ├── memory_context.py       # 数据访问接口实现
+│   │   ├── attr_index.py           # 属性索引
+│   │   ├── time_index.py           # 时间索引
+│   │   ├── operators.py            # 查询算子
+│   │   ├── planner.py              # 查询规划器
+│   │   └── executor.py             # 查询执行器
+│   └── core/
+│       └── semantic_graph.py       # 原系统查询接口
+├── tests/                          # 单元测试
+├── tools/                          # 实验及评测脚本
+├── docs/
+│   ├── final-report.md             # 实验报告
+│   ├── technical-reference.md      # 技术文档
+│   └── ...                         # 其他设计文档
+├── experiments/
+│   ├── e1_e2/                      # 硬条件检索及消融实验
+│   ├── e3/                         # 条件解析实验
+│   ├── e4/                         # 端到端问答实验
+│   └── ...                         # 其他实验记录
+├── data/                           # 实验数据
+├── README.md                       # 本次工作的说明文档
+├── README_old.md                   # 原项目英文说明文档
+└── README_CN.md                    # 原项目中文说明文档
 ```
 
-机读产物：`experiments/{e1_e2,e3,e4}/tables.json`（`final_acceptance.py` 检查 J 会离线重算并比对）。
+各组实验整理后的结果分别保存在以下文件中：
+
+- `experiments/e1_e2/tables.json`
+- `experiments/e3/tables.json`
+- `experiments/e4/tables.json`
+
+`final_acceptance.py` 会根据已有实验记录重新计算指标，并逐项检查计算结果与上述文件是否一致。
+
+由于实验数据量较大，`data/` 目录中的查询条件、属性词表、证据映射以及大语言模型解析结果等数据未纳入 Git 版本管理，相关文件的校验值记录在实验报告中。
 
 ---
 
-## 5. 已知限制（与结果一起读）
+## 5. 不足与后续工作
 
-1. 动态路由的结论只在**单会话、70 条查询、每塔 484/680/226 的小库**上成立；更大规模需重测。
-2. **E1/E2 的 K=50 是"请求 50、实际交付 ~35–42 单元"**（Q2 上下文预算截断，与 E1 无关）。
-3. 两个 LLM 臂与规则解析器"打平"，机制是**85.1% 的题两套解析器给出同一条件**，不是各自都准。
-4. **弃证感知**修好了证据保留率，但 QA 收益不显著（+0.0026，CI 跨 0）。
-5. D2/D3 的答案层只买了 K=1 与 K=10；K=50 的 recall 来自检索记录。
-6. 单回答器/单判决器（`deepseek-v4-pro`）、判决噪声未量化；跨会话不比较基线绝对值。
-7. 复合条件层在 LoCoMo QA 粒度上杠杆有限（Q0 R3）；端到端测到的是回归/机制而非"层贡献"。
-8. E3 的指标评的是**解析结果对检索任务的有效性**，不是条件语义的正确性。
+目前的实现和实验仍存在以下局限。
+
+1. **实验数据规模有限。** 硬条件检索及过滤策略消融实验仅使用了一个会话中的 1,390 个记忆单元和 70 条查询，三个记忆塔分别包含 484、680 和 226 个记忆单元。动态查询规划在更大规模记忆库中的效果仍需进一步验证。
+
+2. **自然语言条件解析仍可能引入错误约束。** 部分问题中提到的属性或时间信息并不一定适合作为检索硬条件。一旦将其用于过滤，可能导致能够回答问题的记忆被提前排除。
+
+3. **不同解析方法产生的条件存在较大重合。** 实验中，有 85.1% 的问题在两种解析方式下得到了相同的条件，因此不同解析方法之间的问答效果差异较小。现有结果尚不足以说明各类解析器都能够准确理解查询语义。
+
+4. **证据保留率的提高未必能够直接改善问答效果。** 引入弃证感知机制后，正确证据的保留率有所提高，但最终问答准确率仅提高了 0.0026，差异未达到统计显著水平。
+
+5. **端到端问答实验的评测范围有限。** D2 和 D3 仅在 K=1 和 K=10 时进行了回答生成及判决，K=50 时仅统计了检索阶段的证据召回率。此外，受输入上下文长度限制，部分问答实验中请求检索 50 条记忆时，实际提供给回答模型的记忆约为 35 至 42 条。
+
+6. **问答评测依赖单一模型。** 当前使用 `deepseek-v4-pro` 完成回答生成及判决，尚未进一步评估判决误差及不同模型对实验结果的影响。
+
+7. **复合条件在实际问答中的作用仍需进一步验证。** LoCoMo 中能够充分利用复杂逻辑条件的问题相对有限，因此现有端到端实验难以单独衡量复合条件查询功能带来的收益。此外，条件解析实验主要考察解析结果对检索任务的实际影响，尚未对条件本身的语义正确性进行独立标注和评测。
+
+后续可以在更大规模的记忆库上进一步评估查询规划器的性能，同时改进自然语言条件解析方法，研究如何在缩小候选范围的同时，尽可能保留回答问题所需的证据。
