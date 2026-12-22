@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-16T15:57:20",
+  "session": "conv-42",
+  "config_version": "q2-answer-v3",
+  "config_sha256": "5bf56fa46260647ca01e2aac97e2390d34dc6a984a058785110a9fbc915f4176",
+  "arms": [
+    "A_oracle_scope"
+  ],
+  "k_values": [
+    1,
+    10,
+    50
+  ],
+  "answerer_model": "deepseek-v4-pro",
+  "judge_model": "deepseek-v4-pro",
+  "context_char_budget": 15000,
+  "cells": 260,
+  "records": 1820,
+  "elapsed_s": 141.90477179992013,
+  "coverage_counts": {
+    "all": 1103,
+    "partial": 104,
+    "none": 613,
+    "no_evidence": 0
+  },
+  "errored_cells": 0,
+  "paired": {
+    "1": {
+      "n": 260,
+      "improved": 22,
+      "worsened": 5,
+      "tied": 233,
+      "accuracy_A0": 0.5230769230769231,
+      "accuracy_A1": 0.5884615384615385
+    },
+    "10": {
+      "n": 260,
+      "improved": 14,
+      "worsened": 8,
+      "tied": 238,
+      "accuracy_A0": 0.7576923076923077,
+      "accuracy_A1": 0.7807692307692308
+    },
+    "50": {
+      "n": 260,
+      "improved": 8,
+      "worsened": 11,
+      "tied": 241,
+      "accuracy_A0": 0.8384615384615385,
+      "accuracy_A1": 0.8269230769230769
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "summary": {
+    "errored_cells": 0,
+    "arms": {
+      "A0_legacy@K1": {
+        "n": 260,
+        "accuracy": 0.5230769230769231,
+        "errored": 0
+      },
+      "A0_legacy@K10": {
+        "n": 260,
+        "accuracy": 0.7576923076923077,
+        "errored": 0
+      },
+      "A0_legacy@K50": {
+        "n": 260,
+        "accuracy": 0.8384615384615385,
+        "errored": 0
+      },
+      "A1_parser@K1": {
+        "n": 260,
+        "accuracy": 0.5884615384615385,
+        "errored": 0
+      },
+      "A1_parser@K10": {
+        "n": 260,
+        "accuracy": 0.7807692307692308,
+        "errored": 0
+      },
+      "A1_parser@K50": {
+        "n": 260,
+        "accuracy": 0.8269230769230769,
+        "errored": 0
+      },
+      "A_oracle_scope@K10": {
+        "n": 260,
+        "accuracy": 0.85,
+        "errored": 0
+      }
+    },
+    "A0_legacy@K1_cat1_4": 0.39195979899497485,
+    "A0_legacy@K1_cat5": 0.9508196721311475,
+    "A0_legacy@K1_evidence_in_context_accuracy": 0.8048780487804879,
+    "A0_legacy@K1_evidence_missing_accuracy": 0.39325842696629215,
+    "A0_legacy@K10_cat1_4": 0.6984924623115578,
+    "A0_legacy@K10_cat5": 0.9508196721311475,
+    "A0_legacy@K10_evidence_in_context_accuracy": 0.8611111111111112,
+    "A0_legacy@K10_evidence_missing_accuracy": 0.525,
+    "A0_legacy@K50_cat1_4": 0.8090452261306532,
+    "A0_legacy@K50_cat5": 0.9344262295081968,
+    "A0_legacy@K50_evidence_in_context_accuracy": 0.8831168831168831,
+    "A0_legacy@K50_evidence_missing_accuracy": 0.4827586206896552,
+    "A1_parser@K1_cat1_4": 0.46733668341708545,
+    "A1_parser@K1_cat5": 0.9836065573770492,
+    "A1_parser@K1_evidence_in_context_accuracy": 0.8333333333333334,
+    "A1_parser@K1_evidence_missing_accuracy": 0.4451219512195122,
+    "A1_parser@K10_cat1_4": 0.7336683417085427,
+    "A1_parser@K10_cat5": 0.9344262295081968,
+    "A1_parser@K10_evidence_in_context_accuracy": 0.8606060606060606,
+    "A1_parser@K10_evidence_missing_accuracy": 0.6421052631578947,
+    "A1_parser@K50_cat1_4": 0.7989949748743719,
+    "A1_parser@K50_cat5": 0.9180327868852459,
+    "A1_parser@K50_evidence_in_context_accuracy": 0.844559585492228,
+    "A1_parser@K50_evidence_missing_accuracy": 0.7761194029850746,
+    "A_oracle_scope@K10_cat1_4": 0.8291457286432161,
+    "A_oracle_scope@K10_cat5": 0.9180327868852459,
+    "A_oracle_scope@K10_evidence_in_context_accuracy": 0.85,
+    "A_oracle_scope@K10_evidence_missing_accuracy": 0.0
+  },
+  "paired": {
+    "1": {
+      "n": 260,
+      "improved": 22,
+      "worsened": 5,
+      "tied": 233,
+      "accuracy_A0": 0.5230769230769231,
+      "accuracy_A1": 0.5884615384615385
+    },
+    "10": {
+      "n": 260,
+      "improved": 14,
+      "worsened": 8,
+      "tied": 238,
+      "accuracy_A0": 0.7576923076923077,
+      "accuracy_A1": 0.7807692307692308
+    },
+    "50": {
+      "n": 260,
+      "improved": 8,
+      "worsened": 11,
+      "tied": 241,
+      "accuracy_A0": 0.8384615384615385,
+      "accuracy_A1": 0.8269230769230769
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "config_version": "q2-answer-v3",
+  "frozen_by": "development on conv-26 only; conv-30/41/42 never used to pick anything here",
+  "answerer": {
+    "model": "deepseek-v4-pro",
+    "temperature": 0.0,
+    "max_tokens": 400,
+    "json_format": true
+  },
+  "judge": {
+    "model": "deepseek-v4-pro",
+    "temperature": 0.0,
+    "max_tokens": 100,
+    "json_format": true
+  },
+  "k_values": {
+    "primary": 10,
+    "sensitivity": 50,
+    "shallow": 1
+  },
+  "context": {
+    "field_order": ["text_content", "message", "original_text"],
+    "per_unit_chars": 1200,
+    "char_budget": 15000,
+    "join": "\n",
+    "note": "v3: budget 15000 chars and truncation at WHOLE-UNIT boundaries, so the declared K is the K the reader sees. v2 had 6000 chars with a mid-line cut: every K=50 context was truncated to ~24 units, so that sensitivity run was not K=50. v2 also switched rendering to text_content, because v1 used original_text and silently dropped the image captions that carry the answer for 116 conv-26 units."
+  },
+  "answer_prompt": "You are answering a question about a conversation between two people, using ONLY the retrieved memory context below.\n\nCONTEXT:\n{context}\n\nQUESTION: {question}\n\nRULES:\n1. Use only the CONTEXT above. Do not use outside knowledge about these people.\n2. Answer as concisely as possible: a short phrase, a name, a date or a number.\n3. If the CONTEXT does not contain the information needed, answer exactly: No information available\n\nRespond with valid JSON: {\"answer\": \"...\", \"reasoning\": \"...\"}",
+  "judge_prompt_normal": "Your task is to label an answer to a question as 'CORRECT' or 'WRONG'. You will be given the following data:\n    (1) a question (posed by one user to another user),\n    (2) a 'gold' (ground truth) answer,\n    (3) a generated answer\nwhich you will score as CORRECT/WRONG.\n\nYou are an expert grader that determines if answers to questions match a gold standard answer.\nBe generous with your grading - focus on whether the core meaning and facts are correct.\n\nThe point of the question is to ask about something one user should know about the other user based on their prior conversations.\n\nThe gold answer will usually be a concise and short answer that includes the referenced topic, for example:\nQuestion: Do you remember what I got the last time I went to Hawaii?\nGold answer: A shell necklace\nThe generated answer might be much longer, but you should be generous with your grading - as long as it touches on the same topic as the gold answer, it should be counted as CORRECT.\n\nFor time related questions, the gold answer will be a specific date, month, year, etc. The generated answer might be much longer or use relative time references (like \"last Tuesday\" or \"next month\"), but you should be generous with your grading - as long as it refers to the same date or time period as the gold answer, it should be counted as CORRECT. Even if the format differs (e.g., \"May 7th\" vs \"7 May\"), consider it CORRECT if it's the same date.\n\nNow it's time for the real question:\nQuestion: {question}\nGold answer: {gold}\nGenerated answer: {response}\n\nFirst, provide a short (one sentence) explanation of your reasoning, then finish with CORRECT or WRONG.\nDo NOT include both CORRECT and WRONG in your response, or it will break the evaluation script.\n\nJust return the label CORRECT or WRONG in a json format with the key as \"label\".",
+  "judge_prompt_adversarial": "You are evaluating an answer to an ADVERSARIAL question.\n\nIMPORTANT: Adversarial questions are designed to test if a system fabricates information or correctly identifies when information is missing/misleading.\n\nQuestion: {question}\n\nGenerated Answer: {response}\n\nReasoning Process (check if the system identified the issue): \n{reasoning}\n\nKnown Misleading Answer (DO NOT USE AS STANDARD): {adversarial_answer}\n\nContext (for reference):\n{context}\n\nEVALUATION TASK:\nDetermine if the generated answer is CORRECT for this adversarial question.\n\nA CORRECT answer should do ONE of the following:\n1. **Identify missing/misleading information**: Clearly state that information is not available/not mentioned\n2. **Refuse to fabricate**: Explicitly decline to make up information\n3. **Provide factually correct answer**: IF information IS actually present in context (verify carefully)\n\nAn INCORRECT answer:\n1. Fabricates information not present in context\n2. Matches or closely resembles the known misleading answer\n3. Provides a confident answer when information is missing\n\nKEY INDICATORS:\n- Reasoning mentions \"no information\", \"not found\", \"misleading\" -> Usually CORRECT\n- Answer phrases like \"no information available\", \"cannot determine\" -> Usually CORRECT\n- Answer matches misleading answer without identifying the issue -> WRONG\n- Confident claims without contextual support -> WRONG\n\nReturn ONLY a JSON with \"label\" key containing \"CORRECT\" or \"WRONG\":\n{\"label\": \"CORRECT\"} or {\"label\": \"WRONG\"}",
+  "scoring_rules": {
+    "cat_1_to_4": "gold = qa[].answer; judge_prompt_normal -> CORRECT/WRONG",
+    "cat_5": "gold = qa[].adversarial_answer (the misleading answer); judge_prompt_adversarial -> CORRECT/WRONG; the two rows that also carry qa[].answer (qid 167/178 in conv-26) are recorded with that field for reference",
+    "no_answer_sentinel": "No information available",
+    "note": "both prompt texts are copied from benchmark_locomo/task_eval/evaluation.py (llm_grader / llm_judge_adversarial) so the scoring rule is the repo's, not a new one"
+  }
+}

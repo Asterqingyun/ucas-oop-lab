@@ -1,0 +1,32 @@
+{
+  "sample": "conv-26",
+  "arm": "C2_llm",
+  "frozen_condition_file": "qa_conditions_conv26.jsonl",
+  "frozen_condition_sha256": "7a541e22c57b2da43a8a954f7b6a45ac52feba37fc6d957a0b93f578d65aebef",
+  "llm_condition_file": "e3_llm_conditions_conv26.jsonl",
+  "llm_condition_sha256": "1c835767b24aa80fc74ee546b19eb7bbe94ea94e48cce9a920a517d81854df9a",
+  "evidence_file": "gt_conv26_evidence.jsonl",
+  "evidence_sha256": "fee24975ca7b61db722c74208387e0ca9476436574b47f969edc95793526cc9a",
+  "tower": "hierarchical_content",
+  "n_questions": 197,
+  "n_records": 197,
+  "channels": [
+    "cosine_similarity",
+    "bm25"
+  ],
+  "fusion": "rrf",
+  "rerank": null,
+  "top_k": 50,
+  "k_values": [
+    1,
+    5,
+    10,
+    50
+  ],
+  "counts": {
+    "triggered_kept": 135,
+    "triggered_evicted": 53,
+    "abstain": 9
+  },
+  "elapsed_s": 97.03490490000695
+}

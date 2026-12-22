@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "errored_cells": 0,
+    "reused_cells": 384,
+    "arms": {
+      "C3_llm@K1": {
+        "n": 197,
+        "accuracy": 0.649746192893401,
+        "errored": 0
+      },
+      "C3_llm@K10": {
+        "n": 197,
+        "accuracy": 0.7918781725888325,
+        "errored": 0
+      }
+    },
+    "C3_llm@K1_cat1_4": 0.56,
+    "C3_llm@K1_cat5": 0.9361702127659575,
+    "C3_llm@K1_evidence_in_context_accuracy": 0.9,
+    "C3_llm@K1_evidence_missing_accuracy": 0.5118110236220472,
+    "C3_llm@K10_cat1_4": 0.7466666666666667,
+    "C3_llm@K10_cat5": 0.9361702127659575,
+    "C3_llm@K10_evidence_in_context_accuracy": 0.8372093023255814,
+    "C3_llm@K10_evidence_missing_accuracy": 0.7058823529411765
+  },
+  "paired": {
+    "1": {
+      "n": 0,
+      "improved": 0,
+      "worsened": 0,
+      "tied": 0,
+      "accuracy_A0": 0.0,
+      "accuracy_A1": 0.0
+    },
+    "10": {
+      "n": 0,
+      "improved": 0,
+      "worsened": 0,
+      "tied": 0,
+      "accuracy_A0": 0.0,
+      "accuracy_A1": 0.0
+    }
+  }
+}

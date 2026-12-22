@@ -1,0 +1,74 @@
+[
+  {
+    "sample": "conv-30",
+    "ok": true,
+    "blocked_at": null,
+    "locomo_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "sample_canonical_sha256": "fb459120a95f6ac3107b9fd0949bff8377805388b68e521c8f00bf6785f3bf3b",
+    "qa_items": 105,
+    "speakers_sha256": "e8b2194c5440f64b3f6177c12efe1e1966daa48b0189eb2f1d9f35a334200f67",
+    "conditions_sha256": "e4311089fbcc1889c2950a0e224ade9a60a896ae48b4b40fbd222da40a9667c9",
+    "conditions_rows": 105,
+    "condition_fired": 89,
+    "abstain": 16,
+    "persons_outside_inventory": [],
+    "evidence_tokens": 131,
+    "evidence_resolvable": 131,
+    "rows_without_evidence": 0,
+    "towers_present": [
+      "hierarchical_content"
+    ],
+    "towers_missing": [
+      "entity_relation",
+      "episodic_memory"
+    ]
+  },
+  {
+    "sample": "conv-41",
+    "ok": true,
+    "blocked_at": null,
+    "locomo_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "sample_canonical_sha256": "8ec3ec86364226d18b906b45c5071bba86df2006750b5cddb9513bfc934aff29",
+    "qa_items": 193,
+    "speakers_sha256": "3741e1a0016a119f7f646f7c4ed6764df8f6d01b4802f24c1ad49d50f4e29840",
+    "conditions_sha256": "1e004e72187e7693e763b4229d9c27502fad9b5225e071daebeb3ae80aead0f8",
+    "conditions_rows": 193,
+    "condition_fired": 189,
+    "abstain": 4,
+    "persons_outside_inventory": [],
+    "evidence_tokens": 251,
+    "evidence_resolvable": 251,
+    "rows_without_evidence": 0,
+    "towers_present": [
+      "hierarchical_content"
+    ],
+    "towers_missing": [
+      "entity_relation",
+      "episodic_memory"
+    ]
+  },
+  {
+    "sample": "conv-42",
+    "ok": true,
+    "blocked_at": null,
+    "locomo_sha256": "79fa87e90f04081343b8c8debecb80a9a6842b76a7aa537dc9fdf651ea698ff4",
+    "sample_canonical_sha256": "b545533a018e97311b71dd37335768e3464bbc60ce7c5a338962858f7d34cf91",
+    "qa_items": 260,
+    "speakers_sha256": "4ad0d5e782598de57c7ced0313adc8db4a5b191c2c98e1e1267222b2305587a1",
+    "conditions_sha256": "18d523375ad3940ce5819a5707e0a139234a5b98017272fa1b3fa484164ec56e",
+    "conditions_rows": 260,
+    "condition_fired": 233,
+    "abstain": 27,
+    "persons_outside_inventory": [],
+    "evidence_tokens": 375,
+    "evidence_resolvable": 373,
+    "rows_without_evidence": 0,
+    "towers_present": [
+      "hierarchical_content"
+    ],
+    "towers_missing": [
+      "entity_relation",
+      "episodic_memory"
+    ]
+  }
+]

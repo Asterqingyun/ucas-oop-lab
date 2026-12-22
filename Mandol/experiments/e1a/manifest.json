@@ -1,0 +1,484 @@
+{
+  "generated_at": "2026-12-14T15:52:29",
+  "baseline": "P3 5592c32",
+  "commit": "5592c321539fc610b55bc3555958ec1f6b55e622",
+  "query_sha256": "A2CA6CDD3DBC7A4DBD921BE76124F94A30C1CA6C35A3BFA2FFB49E355D2B591A",
+  "queries_total": 70,
+  "queries_answerable": 70,
+  "cross_tower": [],
+  "per_tower": {
+    "entity_relation": 32,
+    "episodic_memory": 20,
+    "hierarchical_content": 18
+  },
+  "tower_universe": {
+    "entity_relation": 680,
+    "episodic_memory": 226,
+    "hierarchical_content": 484
+  },
+  "channels": [
+    "cosine_similarity",
+    "bm25"
+  ],
+  "fusion": "rrf",
+  "rerank": null,
+  "prune": false,
+  "k_values": [
+    1,
+    5,
+    10,
+    50
+  ],
+  "top_k": 50,
+  "declared_fetch_depths": [
+    50,
+    100,
+    200,
+    500,
+    1000
+  ],
+  "resolved_fetch_depths": {
+    "entity_relation": [
+      50,
+      100,
+      200,
+      500,
+      680
+    ],
+    "episodic_memory": [
+      50,
+      100,
+      200,
+      226
+    ],
+    "hierarchical_content": [
+      50,
+      100,
+      200,
+      484
+    ]
+  },
+  "checks": {
+    "legacy_vs_adapter_same_uid_order": 70,
+    "legacy_vs_adapter_mismatch": [],
+    "prefix_violations": [
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 15
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 21
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 46
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 10
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 10
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 2
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 0
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 38
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 11
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 14
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 25
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 9
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 24
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 6
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 20
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 33
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 46
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 19
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 4
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 8
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 23
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 5
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 11
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 15
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 11
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 26
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 31
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 47
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 14
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 3
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 27
+      },
+      {
+        "tower": "entity_relation",
+        "shallow": 200,
+        "deep": 500,
+        "first_divergence_at": 55
+      },
+      {
+        "tower": "episodic_memory",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 12
+      },
+      {
+        "tower": "episodic_memory",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 3
+      },
+      {
+        "tower": "episodic_memory",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 3
+      },
+      {
+        "tower": "episodic_memory",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 8
+      },
+      {
+        "tower": "episodic_memory",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 6
+      },
+      {
+        "tower": "episodic_memory",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 8
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 4
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 3
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 0
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 0
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 5
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 5
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 0
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 1
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 3
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 3
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 10
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 1
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 2
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 2
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 7
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 2
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 5
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 12
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 4
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 11
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 50,
+        "deep": 100,
+        "first_divergence_at": 23
+      },
+      {
+        "tower": "hierarchical_content",
+        "shallow": 100,
+        "deep": 200,
+        "first_divergence_at": 10
+      }
+    ],
+    "prefix_pairs_checked": 242,
+    "arms": [
+      "A0_legacy",
+      "A1_auto",
+      "A2_scoped",
+      "A3_post_F100",
+      "A3_post_F1000",
+      "A3_post_F200",
+      "A3_post_F50",
+      "A3_post_F500",
+      "A4_post_all"
+    ],
+    "queries_complete": 70,
+    "queries_incomplete": [],
+    "zero_return_counts": {
+      "A3_post_F50": 12,
+      "A3_post_F100": 5,
+      "A3_post_F200": 2
+    },
+    "enhanced_arms_purity_violations": 0
+  },
+  "errors": []
+}

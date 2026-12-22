@@ -1,0 +1,5 @@
+1. Executor 调用 AttributeFilter.execute(ctx)。
+2. AttributeFilter 委派给 AttrCond.evaluate(ctx)。
+3. AttrCond 调用 ctx.attr_match_ids("fact_type", "EVENT")。
+4. SemanticMemoryContext 调用属性索引，获取对应的倒排表。
+5. AttrCond 根据查询结果及缺失策略构造 CandidateSet，逐层返回。

@@ -1,0 +1,519 @@
+{
+  "arms": {
+    "C0 无条件": {
+      "n": 755,
+      "triggered": 0,
+      "TR": 0.0,
+      "ERR": 1.0,
+      "EER": 0.0,
+      "CRR": 0.0,
+      "gt_total": 1006,
+      "gt_kept": 1006,
+      "fully_evicted": 0,
+      "any_evicted": 0
+    },
+    "C1 规则解析器": {
+      "n": 755,
+      "triggered": 694,
+      "TR": 0.919205298013245,
+      "ERR": 0.8330019880715706,
+      "EER": 0.20264900662251656,
+      "CRR": 0.5533139818767939,
+      "gt_total": 1006,
+      "gt_kept": 838,
+      "fully_evicted": 153,
+      "any_evicted": 165
+    },
+    "C2 LLM 解析器": {
+      "n": 755,
+      "triggered": 741,
+      "TR": 0.9814569536423841,
+      "ERR": 0.7773359840954275,
+      "EER": 0.23311258278145697,
+      "CRR": 0.5996556081930794,
+      "gt_total": 1006,
+      "gt_kept": 782,
+      "fully_evicted": 176,
+      "any_evicted": 191
+    },
+    "C3 LLM 弃证感知": {
+      "n": 755,
+      "triggered": 664,
+      "TR": 0.8794701986754967,
+      "ERR": 0.831013916500994,
+      "EER": 0.1986754966887417,
+      "CRR": 0.5332816767057228,
+      "gt_total": 1006,
+      "gt_kept": 836,
+      "fully_evicted": 150,
+      "any_evicted": 166
+    }
+  },
+  "per_session": {
+    "C0 无条件": {
+      "conv-26": {
+        "n": 197,
+        "triggered": 0,
+        "TR": 0.0,
+        "ERR": 1.0,
+        "EER": 0.0,
+        "CRR": 0.0,
+        "gt_total": 251,
+        "gt_kept": 251,
+        "fully_evicted": 0,
+        "any_evicted": 0,
+        "mean_candidate": 484.0,
+        "mean_universe": 484.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 9,
+          "no_condition": 5
+        },
+        "rule_kinds": {
+          "speaker": 180,
+          "speaker,time": 3,
+          "-": 14
+        }
+      },
+      "conv-30": {
+        "n": 105,
+        "triggered": 0,
+        "TR": 0.0,
+        "ERR": 1.0,
+        "EER": 0.0,
+        "CRR": 0.0,
+        "gt_total": 131,
+        "gt_kept": 131,
+        "fully_evicted": 0,
+        "any_evicted": 0,
+        "mean_candidate": 409.0,
+        "mean_universe": 409.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 13,
+          "no_condition": 3
+        },
+        "rule_kinds": {
+          "speaker": 85,
+          "-": 16,
+          "speaker,time": 4
+        }
+      },
+      "conv-41": {
+        "n": 193,
+        "triggered": 0,
+        "TR": 0.0,
+        "ERR": 1.0,
+        "EER": 0.0,
+        "CRR": 0.0,
+        "gt_total": 251,
+        "gt_kept": 251,
+        "fully_evicted": 0,
+        "any_evicted": 0,
+        "mean_candidate": 745.0,
+        "mean_universe": 745.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 3,
+          "no_condition": 1
+        },
+        "rule_kinds": {
+          "speaker,time": 28,
+          "speaker": 161,
+          "-": 4
+        }
+      },
+      "conv-42": {
+        "n": 260,
+        "triggered": 0,
+        "TR": 0.0,
+        "ERR": 1.0,
+        "EER": 0.0,
+        "CRR": 0.0,
+        "gt_total": 373,
+        "gt_kept": 373,
+        "fully_evicted": 0,
+        "any_evicted": 0,
+        "mean_candidate": 701.0,
+        "mean_universe": 701.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 27
+        },
+        "rule_kinds": {
+          "-": 27,
+          "speaker": 194,
+          "speaker,time": 39
+        }
+      }
+    },
+    "C1 规则解析器": {
+      "conv-26": {
+        "n": 197,
+        "triggered": 183,
+        "TR": 0.9289340101522843,
+        "ERR": 0.8087649402390438,
+        "EER": 0.233502538071066,
+        "CRR": 0.5301946553677057,
+        "gt_total": 251,
+        "gt_kept": 203,
+        "fully_evicted": 46,
+        "any_evicted": 48,
+        "mean_candidate": 227.38578680203045,
+        "mean_universe": 484.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 9,
+          "no_condition": 5
+        },
+        "rule_kinds": {
+          "speaker": 180,
+          "speaker,time": 3,
+          "-": 14
+        }
+      },
+      "conv-30": {
+        "n": 105,
+        "triggered": 89,
+        "TR": 0.8476190476190476,
+        "ERR": 0.8244274809160306,
+        "EER": 0.2,
+        "CRR": 0.48797298870648503,
+        "gt_total": 131,
+        "gt_kept": 108,
+        "fully_evicted": 21,
+        "any_evicted": 22,
+        "mean_candidate": 209.41904761904763,
+        "mean_universe": 409.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 13,
+          "no_condition": 3
+        },
+        "rule_kinds": {
+          "speaker": 85,
+          "-": 16,
+          "speaker,time": 4
+        }
+      },
+      "conv-41": {
+        "n": 193,
+        "triggered": 189,
+        "TR": 0.9792746113989638,
+        "ERR": 0.848605577689243,
+        "EER": 0.18134715025906736,
+        "CRR": 0.6027262927287269,
+        "gt_total": 251,
+        "gt_kept": 213,
+        "fully_evicted": 35,
+        "any_evicted": 38,
+        "mean_candidate": 295.96891191709847,
+        "mean_universe": 745.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 3,
+          "no_condition": 1
+        },
+        "rule_kinds": {
+          "speaker,time": 28,
+          "speaker": 161,
+          "-": 4
+        }
+      },
+      "conv-42": {
+        "n": 260,
+        "triggered": 233,
+        "TR": 0.8961538461538462,
+        "ERR": 0.8418230563002681,
+        "EER": 0.19615384615384615,
+        "CRR": 0.5605398880719851,
+        "gt_total": 373,
+        "gt_kept": 314,
+        "fully_evicted": 51,
+        "any_evicted": 57,
+        "mean_candidate": 308.0615384615385,
+        "mean_universe": 701.0,
+        "abstain_reasons": {
+          "speaker_ambiguous": 27
+        },
+        "rule_kinds": {
+          "-": 27,
+          "speaker": 194,
+          "speaker,time": 39
+        }
+      }
+    },
+    "C2 LLM 解析器": {
+      "conv-26": {
+        "n": 197,
+        "triggered": 188,
+        "TR": 0.9543147208121827,
+        "ERR": 0.7848605577689243,
+        "EER": 0.25380710659898476,
+        "CRR": 0.555271217015564,
+        "gt_total": 251,
+        "gt_kept": 197,
+        "fully_evicted": 50,
+        "any_evicted": 53,
+        "mean_candidate": 215.248730964467,
+        "mean_universe": 484.0,
+        "abstain_reasons": {
+          "No explicit speaker or time window constraint in the question.": 3,
+          "No explicit speaker name from the listed speakers and no time window.": 1,
+          "Question uses 'Mel', which is not an exact listed speaker name; no explicit time window.": 1,
+          "No listed speaker is explicitly named; 'Mel' is not an exact match for Melanie.": 1,
+          "No explicit speaker or time window constraint; 'Melanie's daughter's birthday' is not a listed speaker or ISO time window.": 1,
+          "No explicit speaker or time constraint in the question.": 2
+        },
+        "rule_kinds": {
+          "speaker": 180,
+          "speaker,time": 5,
+          "speaker,speaker": 3,
+          "-": 9
+        }
+      },
+      "conv-30": {
+        "n": 105,
+        "triggered": 102,
+        "TR": 0.9714285714285714,
+        "ERR": 0.6946564885496184,
+        "EER": 0.26666666666666666,
+        "CRR": 0.5822330888345559,
+        "gt_total": 131,
+        "gt_kept": 91,
+        "fully_evicted": 28,
+        "any_evicted": 29,
+        "mean_candidate": 170.86666666666667,
+        "mean_universe": 409.0,
+        "abstain_reasons": {
+          "Named people 'Jean' and 'John' do not match the listed speakers Jon and Gina, so no reliable speaker constraint.": 1,
+          "No explicit speaker or time constraint in the question.": 1,
+          "No explicit speaker or time window constraint in the question.": 1
+        },
+        "rule_kinds": {
+          "speaker": 92,
+          "speaker,speaker": 6,
+          "-": 3,
+          "speaker,time": 4
+        }
+      },
+      "conv-41": {
+        "n": 193,
+        "triggered": 192,
+        "TR": 0.9948186528497409,
+        "ERR": 0.8366533864541833,
+        "EER": 0.19170984455958548,
+        "CRR": 0.6114963313280245,
+        "gt_total": 251,
+        "gt_kept": 210,
+        "fully_evicted": 37,
+        "any_evicted": 40,
+        "mean_candidate": 289.43523316062175,
+        "mean_universe": 745.0,
+        "abstain_reasons": {
+          "No explicit speaker or time window constraint in the question.": 1
+        },
+        "rule_kinds": {
+          "speaker,time": 26,
+          "speaker": 164,
+          "speaker,speaker": 1,
+          "-": 1,
+          "speaker,speaker,time": 1
+        }
+      },
+      "conv-42": {
+        "n": 260,
+        "triggered": 259,
+        "TR": 0.9961538461538462,
+        "ERR": 0.7613941018766756,
+        "EER": 0.23461538461538461,
+        "CRR": 0.6315318775375838,
+        "gt_total": 373,
+        "gt_kept": 284,
+        "fully_evicted": 61,
+        "any_evicted": 69,
+        "mean_candidate": 258.29615384615386,
+        "mean_universe": 701.0,
+        "abstain_reasons": {
+          "rejected: time window outside the representable epoch range: [Errno 22] Invalid argument": 1
+        },
+        "rule_kinds": {
+          "speaker": 211,
+          "speaker,speaker": 7,
+          "speaker,time": 40,
+          "speaker,speaker,time": 1,
+          "-": 1
+        }
+      }
+    },
+    "C3 LLM 弃证感知": {
+      "conv-26": {
+        "n": 197,
+        "triggered": 168,
+        "TR": 0.8527918781725888,
+        "ERR": 0.8087649402390438,
+        "EER": 0.22842639593908629,
+        "CRR": 0.49769266266728196,
+        "gt_total": 251,
+        "gt_kept": 203,
+        "fully_evicted": 45,
+        "any_evicted": 48,
+        "mean_candidate": 243.11675126903555,
+        "mean_universe": 484.0,
+        "abstain_reasons": {
+          "The question is counterfactual about Caroline's career preferences; memories not satisfying a speaker or time condition could still answer it, so no hard filter survives.": 1,
+          "The question asks about Caroline's likely bookshelf contents, but a memory not satisfying a speaker=Caroline condition (e.g., a memory about Caroline's preferences stated by Melanie) could still answer it; no hard condition survives.": 1,
+          "The question asks who supports Caroline, so the answer may come from memories involving other speakers (e.g., Melanie) rather than Caroline herself; no speaker or time condition is guaranteed to be satisfied by all needed memories.": 1,
+          "The question asks about an event involving both Caroline and Melanie together; a memory from either speaker alone could answer it, so no single-speaker condition is safe, and no time window is named.": 1,
+          "The question asks about Caroline's likely political leaning, which could be inferred from memories not spoken by Caroline (e.g., others discussing her views), so a speaker=Caroline hard filter could delete needed memories.": 1,
+          "The question asks about both Caroline and Melanie, so no single-speaker condition is necessary; memories from either speaker may be needed, and no time window is named.": 1,
+          "The question asks about Caroline's religiosity, but memories not attributed to Caroline (e.g., others' observations about her) could still answer it correctly, so a speaker filter would wrongly delete needed memories.": 1,
+          "The question asks about Melanie's likely enjoyment of a song; memories not involving Melanie (e.g., about Caroline's musical tastes or general discussion of Vivaldi) could still inform the answer, so a speaker filter would wrongly delete needed memories.": 1,
+          "The question asks what Melanie might say about Caroline, so memories involving either speaker (or both) could be needed; filtering to a single speaker could delete relevant memories.": 1,
+          "The question names no speaker and no time window; any memory regardless of speaker or time could answer it.": 1,
+          "The question asks about the adoption agency Caroline is considering, not about a memory spoken by Caroline; memories from other speakers could answer it, so no speaker condition survives.": 1,
+          "The question asks about Melanie's opinion of Caroline's decision; memories not spoken by Melanie or not mentioning Caroline could still contain the answer, so no speaker condition is safe as a hard filter.": 1,
+          "The question refers to 'Mel', which is not an exact listed speaker name; no speaker or time condition is explicitly and reliably named.": 1,
+          "The question names no speaker and no time window; any memory about the workshop could answer it regardless of speaker or time.": 1,
+          "The question asks whether Melanie made the bowl, but a memory not attributed to Melanie (e.g., one showing Caroline made it, or an unattributed photo) could still answer it correctly; no hard condition survives.": 1,
+          "The question names both speakers, but a memory not attributed to either named speaker could still contain the recommendation; no speaker or time condition is guaranteed to be satisfied by every needed memory.": 1,
+          "The question refers to 'Mel', which is not an exact listed speaker name; speaker filtering cannot be confidently applied, and no explicit time window is given.": 1,
+          "The question refers to 'Mel', which is not an exact listed speaker name; no speaker or time condition is explicitly and confidently named.": 1,
+          "The question refers to 'Mel' but does not explicitly name a listed speaker; 'Mel' may be a nickname for Melanie, so a speaker condition is uncertain and must be dropped. No explicit time window is given.": 1,
+          "The question asks whose birthday Melanie celebrated; memories not involving Melanie as speaker could still answer it, and 'recently' is not an explicit ISO time window.": 1,
+          "The question does not explicitly name a speaker or a time window; 'Melanie's daughter's birthday' is not a speaker condition, and memories not satisfying any speaker/time filter could still answer it.": 1,
+          "The question names no speaker from the list and no time window; no hard condition survives.": 1,
+          "The question does not explicitly name a speaker or a time window, so no hard structural condition survives.": 1,
+          "The question asks about both Melanie and Caroline together, so no single-speaker condition is necessary; memories from either speaker could contribute to the answer.": 1,
+          "The question mentions Melanie, but a memory not attributed to Melanie (e.g., another speaker describing the agency) could still answer it; no time window is named.": 1,
+          "The question asks whether Caroline made the bowl, but memories not attributed to Caroline (e.g., Melanie discussing or showing the bowl) could still answer it correctly, so a speaker filter would wrongly delete needed memories.": 1,
+          "The question asks about Caroline and her family, so memories not attributed to Caroline (e.g., from Melanie) could still contain the answer; speaker condition fails the deletion test. No explicit ISO time window is given ('last year' is relative), so no event_time condition can be safely applied.": 1,
+          "The question asks about Melanie's pet but does not explicitly name a speaker or time window; memories not satisfying any speaker or time condition could still answer it.": 1,
+          "The question names no speaker and no time window; no supported hard condition is explicitly specified.": 1
+        },
+        "rule_kinds": {
+          "speaker": 160,
+          "-": 29,
+          "speaker,time": 8
+        }
+      },
+      "conv-30": {
+        "n": 105,
+        "triggered": 90,
+        "TR": 0.8571428571428571,
+        "ERR": 0.8244274809160306,
+        "EER": 0.2,
+        "CRR": 0.4932588194201887,
+        "gt_total": 131,
+        "gt_kept": 108,
+        "fully_evicted": 21,
+        "any_evicted": 22,
+        "mean_candidate": 207.25714285714287,
+        "mean_universe": 409.0,
+        "abstain_reasons": {
+          "The question asks about both Jon and Gina, so no single-speaker condition is necessary; memories from either speaker may be needed, and no time window is named.": 1,
+          "The question asks about both Jon and Gina jointly; filtering to either single speaker would delete memories needed to establish what they have in common, and no time window is named.": 1,
+          "The question names Jean and John, neither of whom is in the listed speaker set (Jon, Gina), and no explicit time window is given; no supported hard condition survives.": 1,
+          "The question asks about both Jon and Gina, so no single-speaker condition is necessary; memories about either speaker may be needed, and no time window is named.": 1,
+          "The question asks about both Jon and Gina, so filtering to either single speaker would delete memories needed to answer it; no time window is named.": 1,
+          "The question asks about a joint decision by Jon and Gina; memories not attributed to either named speaker individually could still answer it, and no explicit time window is given.": 1,
+          "The question names no speaker and no time window; memories from either speaker or any time could answer it.": 2,
+          "The question asks about both Jon and Gina, so no single speaker condition is necessary; a memory from either speaker could contribute to the answer.": 1,
+          "The question asks about advice Gina gives to Jon; memories involving both speakers may be needed, and a memory not satisfying a single-speaker filter could still answer it, so no hard speaker condition survives.": 1,
+          "The question asks what Jon tells Gina, so memories involving either Jon or Gina could be needed; filtering to a single speaker could delete relevant memories.": 1,
+          "The question asks how Gina describes Jon's studio; memories from either speaker could be needed, so no speaker condition is safe, and no time window is named.": 1,
+          "The question asks what Gina says to Jon, so memories involving both speakers may be needed; filtering to only Gina or only Jon could delete relevant memories, and no explicit time window is given.": 1,
+          "The question asks what Gina said about Jon, so memories from either speaker could be needed; no speaker or time condition is guaranteed to be satisfied by all needed memories.": 1,
+          "The question names both speakers, but a memory involving only one of them (e.g., Gina's offer described without Jon present) could still answer it, so no speaker condition is guaranteed necessary; no time window is named.": 1
+        },
+        "rule_kinds": {
+          "speaker": 86,
+          "-": 15,
+          "speaker,time": 4
+        }
+      },
+      "conv-41": {
+        "n": 193,
+        "triggered": 172,
+        "TR": 0.8911917098445595,
+        "ERR": 0.8565737051792829,
+        "EER": 0.17098445595854922,
+        "CRR": 0.5494801265778767,
+        "gt_total": 251,
+        "gt_kept": 215,
+        "fully_evicted": 33,
+        "any_evicted": 36,
+        "mean_candidate": 335.6373056994819,
+        "mean_universe": 745.0,
+        "abstain_reasons": {
+          "The question asks about both John and Maria, so no single-speaker condition is necessary; memories from either speaker may be needed, and no time window is named.": 1,
+          "The question asks about John's financial status, but memories not attributed to John (e.g., others' observations about him) could still answer it; no hard condition is guaranteed necessary.": 1,
+          "The question asks about a third party who gave Maria's family money; the answer memory need not be spoken by John or Maria, and no explicit time window is given.": 1,
+          "The question asks about people Maria met and helped, but memories not spoken by Maria could still describe those people; no speaker or time condition is guaranteed necessary.": 1,
+          "The question names no speaker or time window, so no hard structural condition is justified.": 1,
+          "The question asks who wrote notes to Maria; memories from speakers other than Maria (e.g., John) are needed, so filtering by speaker Maria would delete required memories, and no other supported condition is explicitly named.": 1,
+          "The question does not explicitly name a speaker or a time window; both adoption events are needed and no hard structural condition is guaranteed to be satisfied by all needed memories.": 1,
+          "The question asks about John and his mates from the online group; memories not attributed to speaker John could still answer it, so no speaker condition survives the deletion test, and no time window is named.": 1,
+          "The question names Jean, who is not a listed speaker, and does not explicitly name a time window; no supported hard condition survives.": 1,
+          "The question asks about an invitation to John, but the inviting colleague Rob is not a listed speaker; memories involving Rob or other speakers could answer it, so a speaker filter on John or Maria could delete needed memories.": 1,
+          "The question mentions John but also 'the veterans' and 'the small party'; memories not attributed to speaker John could still answer what John and the veterans did, so a speaker filter is not guaranteed necessary.": 1,
+          "The question asks about Max's duration in John's family; memories not explicitly attributed to John could still answer it, so no speaker or time condition is guaranteed necessary.": 1,
+          "The question asks about frequency of John seeing similar sunsets; memories not involving John or Maria, or outside any named time window, could still be needed to answer correctly, so no hard structural condition survives.": 1,
+          "The question asks about homes in John's old area, not necessarily statements made by John; memories from other speakers could answer it, so a speaker=John filter fails the deletion test.": 1,
+          "The question asks about both Maria and John, so a speaker filter would exclude needed memories; the date is part of the question but memories outside that date could still explain their motivation, so no hard condition is safe.": 1,
+          "The question names John and Max, but Max is not a listed speaker, and 'last summer' is not an explicit ISO time window; no supported hard condition is confidently satisfied by every needed memory.": 1,
+          "The question asks who inspired John, so the needed memory may be from another speaker (e.g., Maria) describing the inspiration; filtering by speaker John could delete the answering memory. No time window is named.": 1,
+          "The question asks about an invitation to Maria from Rob; the needed memory may be from either speaker, so a speaker filter could exclude a memory that answers the question.": 1,
+          "The question asks about Maria's family and Max, but does not explicitly name a speaker as the subject of the memories needed; memories from John or Maria could both answer it, and no time window is given.": 1,
+          "The question asks about homes in John's old area, not necessarily statements made by John; memories from Maria or others could answer it, so a speaker=John filter fails the deletion test. No explicit time window is given.": 1,
+          "not_json": 1
+        },
+        "rule_kinds": {
+          "speaker,time": 26,
+          "speaker": 146,
+          "-": 21
+        }
+      },
+      "conv-42": {
+        "n": 260,
+        "triggered": 234,
+        "TR": 0.9,
+        "ERR": 0.8310991957104558,
+        "EER": 0.19615384615384615,
+        "CRR": 0.5643860419181389,
+        "gt_total": 373,
+        "gt_kept": 310,
+        "fully_evicted": 51,
+        "any_evicted": 60,
+        "mean_candidate": 305.36538461538464,
+        "mean_universe": 701.0,
+        "abstain_reasons": {
+          "The question asks about Nate's friends generally; memories not involving Nate or Joanna could still be relevant, so no speaker or time condition is guaranteed to be satisfied by all needed memories.": 1,
+          "The question asks about shared interests of both Joanna and Nate, so memories involving either speaker (or both) may be needed; filtering to a single speaker could delete relevant memories, and no time window is named.": 1,
+          "The question asks about pets that would not cause discomfort to Joanna, but memories not spoken by Joanna could still answer it; no hard speaker or time condition is guaranteed.": 1,
+          "The question asks about Nate's nickname for Joanna; memories not involving either speaker as the speaker field could still contain the answer, so no speaker or time condition is guaranteed necessary.": 1,
+          "The question asks when Joanna will make Nate's ice cream for her family; memories not involving Joanna or Nate could still contain the relevant timing information, so no speaker condition is guaranteed necessary, and no explicit time window is given.": 1,
+          "The question asks when someone wrote Joanna a letter; the writer is unspecified, so a memory from either speaker could answer it. No speaker or time condition is guaranteed to be satisfied by all needed memories.": 1,
+          "The question asks about recommendations Joanna gave to Nate, which involves both speakers; a memory not satisfying a single-speaker filter could still be needed, so no hard speaker condition survives.": 1,
+          "The question asks about movies seen by both speakers, so memories from either speaker may be needed; filtering to a single speaker would delete relevant memories.": 1,
+          "The question asks about a gift from Nate to Joanna; memories not satisfying a single speaker filter (e.g., involving both speakers or described without explicit speaker attribution) could still answer it, so no hard condition is safe.": 1,
+          "The question asks about both speakers, so filtering to either single speaker could delete memories needed to answer it; no time window is named.": 1,
+          "The question asks when Joanna planned to go to Nate's; the needed memory could be a plan stated by either speaker, so no speaker condition is guaranteed, and no explicit time window is given.": 1,
+          "The question asks about both speakers jointly; filtering to either speaker alone would delete memories needed to answer it, and no time window is named.": 1,
+          "The question asks when Joanna planned to go to Nate's; a memory not spoken by Joanna (e.g., Nate recalling her plan) could still answer it, and no explicit time window is named.": 1,
+          "The question asks about both Nate and Joanna, so filtering to either speaker alone would drop needed memories; the time window is also not a hard requirement since memories outside it could still answer the question.": 1,
+          "The question asks who invited Nate, so the needed memory may be from Joanna or another speaker; filtering by speaker Joanna or Nate could delete the memory containing the answer, and no explicit time window is given.": 1,
+          "The question asks about a photo on Joanna's cork board, but does not explicitly name a speaker as the subject of the memory; a memory from Nate or another speaker could still describe or answer what the photo reminds Joanna of.": 1,
+          "The question asks what Nate offered to share with Joanna; a memory not attributed to Nate (e.g., Joanna recounting Nate's offer) could still answer it, so no speaker condition is safe, and no time window is named.": 1,
+          "The question references both Joanna and Nate; memories involving either speaker could be needed, so no single speaker condition is safe, and no time window is named.": 1,
+          "rejected: time window outside the representable epoch range: [Errno 22] Invalid argument": 1,
+          "The question asks about Nate's actions during Joanna's road trip, but no explicit time window is given and memories not attributed to Nate or Joanna could still be needed to establish the trip context; no hard condition survives the deletion test.": 1,
+          "The question asks about what Joanna mentions regarding Nate's ice cream; a memory not spoken by Joanna could still contain the answer (e.g., Nate or another speaker stating it), so speaker=Joanna fails the deletion test. No explicit time window is given.": 1,
+          "The question asks about Nate's feelings shared with Joanna; memories not involving Nate or Joanna could still contain relevant context, so no hard speaker condition is safe.": 1,
+          "The question asks about Nate's feelings toward Joanna's resilience; memories not involving Nate or Joanna could still contain relevant information, so no speaker condition is guaranteed necessary.": 1,
+          "The question asks about encouragement Nate gives to Joanna, but a memory not satisfying a speaker filter (e.g., a memory involving both or attributed differently) could still contain the answer; no hard condition is confidently necessary.": 1,
+          "The question asks about advice Joanna gives to Nate; a memory not satisfying a speaker=Joanna condition (e.g., Nate recounting Joanna's advice) could still answer it, and no explicit time window is named.": 1,
+          "The question asks about Nate's intent regarding Joanna's place; memories not spoken by Nate or not mentioning Joanna could still answer it, so no hard speaker condition is safe.": 1
+        },
+        "rule_kinds": {
+          "-": 26,
+          "speaker": 194,
+          "speaker,time": 40
+        }
+      }
+    }
+  }
+}

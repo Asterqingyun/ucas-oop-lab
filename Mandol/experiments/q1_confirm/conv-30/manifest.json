@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-15T19:05:15.090401",
+  "sample": "conv-30",
+  "rules_version": "qa-parser-v1",
+  "frozen_condition_file": "qa_conditions_conv30.jsonl",
+  "frozen_condition_sha256": "e4311089fbcc1889c2950a0e224ade9a60a896ae48b4b40fbd222da40a9667c9",
+  "evidence_file": "gt_conv30_evidence.jsonl",
+  "evidence_sha256": "7bdda9ccb537fab8a0feb6c553f7e6e99bb09aca4b1d3267b7e8117e86631ff6",
+  "tower": "hierarchical_content",
+  "arms": [
+    "A0_legacy",
+    "A1_parser",
+    "A_weak_L0",
+    "A_oracle_scope"
+  ],
+  "n_questions": 105,
+  "n_records": 420,
+  "channels": [
+    "cosine_similarity",
+    "bm25"
+  ],
+  "fusion": "rrf",
+  "rerank": null,
+  "top_k": 50,
+  "k_values": [
+    1,
+    5,
+    10,
+    50
+  ],
+  "checks": {
+    "speaker_indexed": true,
+    "evidence_uids_all_in_universe": true,
+    "abstain_fallback_mismatches": [],
+    "oracle_RER@1": 1.0,
+    "oracle_all_evidence_returned": 1.0
+  },
+  "counts": {
+    "triggered_kept": 67,
+    "abstain": 16,
+    "triggered_evicted": 22
+  },
+  "elapsed_s": 92.84600190003403
+}
