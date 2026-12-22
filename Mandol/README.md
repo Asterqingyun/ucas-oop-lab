@@ -238,8 +238,7 @@ $$
 设用户请求的记忆数量为 $K$，估计选择率为 $\hat{\rho}$，规划器计算的过取数量为：
 
 $$
-\mathrm{over\_fetch}
-=
+\mathrm{over\_fetch}=
 \max\left(
 K,
 \min\left(
@@ -252,8 +251,7 @@ $$
 考虑到估计选择率可能与实际情况存在偏差，执行器进一步将后过滤的初始检索数量下限设为 $4K$，同时保证检索数量不超过当前记忆总数。
 
 $$
-\mathrm{fetch}
-=
+\mathrm{fetch}=
 \min\left(
 |U|,
 \max(K,\mathrm{over\_fetch},4K)
@@ -475,20 +473,17 @@ python tools/run_qa_answer_eval.py --session <id> --arms C3_llm --k 1 --k 10 --r
 设满足查询条件的标准记忆集合为 $G$，系统实际返回的前 K 条记忆集合为 $R_K$，则本实验使用的主要检索指标定义如下。
 
 $$
-\mathrm{Recall@K}
-=
+\mathrm{Recall@K}=
 \frac{|R_K \cap G|}{|G|}
 $$
 
 $$
-\mathrm{Purity@K}
-=
+\mathrm{Purity@K}=
 \frac{|R_K \cap G|}{|R_K|}
 $$
 
 $$
-\mathrm{RER@K}
-=
+\mathrm{RER@K}=
 \frac{|R_K \cap G|}{\min(K,|G|)}
 $$
 
